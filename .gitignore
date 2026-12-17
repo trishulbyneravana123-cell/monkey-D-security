@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.db
+*.sqlite3
+
+# Node / Vite
+node_modules/
+frontend/dist/
+.vite/
+
+# Env & local secrets
+.env
+backend/.env
+*.pem
+*.privacyx.json
+
+# OS
+.DS_Store
+Thumbs.db

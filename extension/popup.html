@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PRIVACYX AI Privacy Firewall</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <div class="brand">PRIVACYX</div>
+          <div class="subtitle">AI Privacy Firewall (MV3)</div>
+        </div>
+        <span id="engineBadge" class="badge badge-warn">Checking...</span>
+      </header>
+
+      <section class="card">
+        <div class="row">
+          <div>
+            <div class="title">Real-Time Page Monitoring</div>
+            <div class="desc">Requires explicit user consent</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggleMonitoring" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <p class="notice">
+          <strong>What is analyzed:</strong> Only text you type or paste in standard non-password fields, sent locally to <code>http://127.0.0.1:8000/api/scan/text</code>.<br />
+          <strong>Excluded:</strong> Passwords, CVV/credit-card/OTP fields, and browser history are never captured. Submissions are never blocked automatically.
+        </p>
+      </section>
+
+      <section class="card">
+        <div class="title">Quick Local Text Check</div>
+        <textarea
+          id="quickText"
+          rows="4"
+          placeholder="Paste text to test against local FastAPI detection engine..."
+        ></textarea>
+        <div class="actions">
+          <button type="button" id="scanNowBtn" class="btn-primary">Scan Text</button>
+          <button type="button" id="clearBtn" class="btn-secondary">Clear</button>
+        </div>
+        <div id="quickResult" class="result hidden"></div>
+      </section>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
